@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onshiksha - Student Dashboard</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; font-family: 'Poppins', sans-serif; background: #1e1e1e; color: white; }
+
+        .marquee {
+            width: 100%;
+            background: #2d6bb7;
+            color: #1e1e1e;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .dashboard-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .background-slider {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            max-width: 450px;
+            text-align: left;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 26px;
+            color: #ffcc00;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .card p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: #060606;
+            text-align: center;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            margin: 15px 0;
+        }
+
+        .card a {
+            color: rgb(18, 18, 18);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card a:hover {
+            color: #ffcc00;
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .card a i {
+            margin-right: 15px;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+    <div class="marquee">
+        <marquee behavior="scroll" direction="left">Welcome to www.Onshiksha.com - Your Learning Hub 🎓</marquee>
+    </div>
+    <div class="dashboard-container">
+        <div class="background-slider">
+            <div class="slide active" style="background-image: url('https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg');"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg');"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg');"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/5212333/pexels-photo-5212333.jpeg');"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/3184287/pexels-photo-3184287.jpeg');"></div>
+        </div>
+        <div class="content">
+            <div class="card">
+                <h2>Welcome to Onshiksha 🎓</h2>
+                <p>Enhance your skills with interactive learning. Choose an action below:</p>
+                <ul>
+                    <li><a href="#"><i class="fas fa-bell"></i> Check Notifications</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> Upcoming Classes</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Ask a Mentor</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        let slides = document.querySelectorAll('.slide');
+        let currentIndex = 0;
+
+        function changeSlide() {
+            slides[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % slides.length;
+            slides[currentIndex].classList.add('active');
+        }
+
+        setInterval(changeSlide, 3000);
+    </script>
+</body>
+</html>
